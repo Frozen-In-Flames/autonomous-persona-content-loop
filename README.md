@@ -41,7 +41,8 @@ python3 -m venv .venv
 Requires Python 3.10 or newer. The core has no dependencies beyond the
 standard library. The optional spoken render needs pyttsx3
 (`.venv/bin/pip install -e ".[speech]"`), plus a system speech driver
-such as eSpeak on Linux.
+such as eSpeak on Linux. To run the tests, install the test extra:
+`.venv/bin/pip install -e ".[test]"`.
 
 ## Use
 

@@ -50,4 +50,11 @@ LinkedIn edition 154 page the same day.
 
 ## Fresh-clone verification
 
-- (Recorded after the release is tagged; see the release notes.)
+- Cloned https://github.com/Frozen-In-Flames/autonomous-persona-content-loop.git
+  to a clean directory, created a fresh venv, ran `pip install -e .`,
+  then `pip install -e ".[test]"`.
+- Tests in the fresh clone: 41 passed, 0 failed.
+- Demo in the fresh clone (`python3 demo/demo.py`): ALL CHECKS PASSED.
+- CLI in the fresh clone: `init`, `pass` (12 items, one per step),
+  `recall` (queue 12 items, 0 shared, 12 private; journey step 1,
+  cycle 2) all behaved as documented.
