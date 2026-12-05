@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "autonomous-persona-content-loop"
+version = "1.0.0"
+description = "Autonomous Persona Content Loop: Zara Star creates her own content from her hero's journey and keeps it in her own publishing queue."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+speech = ["pyttsx3"]
+test = ["pytest"]
+
+[project.scripts]
+persona-loop = "persona_content_loop.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["persona_content_loop*"]
+
+[tool.setuptools.package-data]
+persona_content_loop = ["data/*.json", "data/*.txt", "data/fixtures/*.txt"]

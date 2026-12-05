@@ -1,0 +1,11 @@
+Local reading list for Zara Star.
+The owner adds passages here. This file is the local reading source for
+learning in v1, alongside the owner channel. It is plain text, on disk,
+with no network call and no paid service.
+
+- A hero's journey has twelve steps, and each step is a place to stand
+  and look back at the road so far before taking the next step.
+- A queue is a promise: what goes in private stays private until the
+  owner says otherwise, and what is shared is shared on purpose.
+- A friend is someone you talk with, not someone you perform for.
+- A star is a light that keeps its own time.
