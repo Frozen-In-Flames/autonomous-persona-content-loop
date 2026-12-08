@@ -1,0 +1,110 @@
+Autonomous Persona Content Loop: recorded operational run
+Executed Dec 8, 2026 through the shipped CLI against a fresh
+SQLite store. Two full 12-step journey passes (24 items), two
+explicit publishes, feed and QA reads, recall, and a
+close-and-reopen state check, in one session.
+
+=== persona-loop init ===
+Persona: Zara Star
+Mission: To connect and communicate, to inspire and relate, by creating original content from my own hero's journey and sharing it on my own terms.
+Journey steps: 12
+Store: /tmp/apcl-store.db
+Visibility default: private. Feed lists shared items only.
+
+=== persona-loop pass (journey pass 1) ===
+Step 11 Resurrection                 -> item 11 (poem)
+Step 12 Return with the Elixir       -> item 12 (story)
+Pass complete: 12 items, one per journey step, cycle 1.
+Queue now holds 12 items.
+
+=== persona-loop pass (journey pass 2) ===
+Step 11 Resurrection                 -> item 23 (poem)
+Step 12 Return with the Elixir       -> item 24 (story)
+Pass complete: 12 items, one per journey step, cycle 2.
+Queue now holds 24 items.
+
+=== publish items 1 and 13 explicitly ===
+Item 1 is now shared.
+Dry-run Wix payload validated (no live call made):
+{
+  "author": "Zara Star",
+  "body": "Step 1: Ordinary World\n\nI stood where a lighthouse keeping its own time waited,\nand felt grateful, and felt it change.\nThe road asked for one true thing,\nand I answered in my own name.\n\nI turned the page, and the step became mine,\na small light I could carry and share.\n\nThis is Zara, walking ordinary world, my star.\nTo connect and communicate, to inspire and relate.",
+  "created_at": 1796753650.383428,
+  "cycle": 1,
+  "id": 1,
+  "journey_step": 1,
+  "kind": "poem",
+  "profile_version": "1.0.0",
+  "seed": 1101,
+  "visibility": "shared"
+}
+Item 13 is now shared.
+Dry-run Wix payload validated (no live call made):
+{
+  "author": "Zara Star",
+  "body": "Step 1: Ordinary World\n\nI stood where a signal crossing a quiet sky waited,\nand felt restless, and felt it change.\nThe road asked for one true thing,\nand I answered in my own name.\n\nI turned the page, and the step became mine,\na small light I could carry and share.\n\nThis is Zara, walking ordinary world, my star.\nTo connect and communicate, to inspire and relate.",
+  "created_at": 1796753650.4584978,
+  "cycle": 2,
+  "id": 13,
+  "journey_step": 1,
+  "kind": "poem",
+  "profile_version": "1.0.0",
+  "seed": 1201,
+  "visibility": "shared"
+}
+
+=== feed (shared only) ===
+2 shared (feed) item(s):
+[1] step 1 cycle 1 poem (shared) seed 1101 profile 1.0.0
+Step 1: Ordinary World
+
+I stood where a lighthouse keeping its own time waited,
+and felt grateful, and felt it change.
+The road asked for one true thing,
+and I answered in my own name.
+
+I turned the page, and the step became mine,
+a small light I could carry and share.
+
+This is Zara, walking ordinary world, my star.
+To connect and communicate, to inspire and relate.
+
+[13] step 1 cycle 2 poem (shared) seed 1201 profile 1.0.0
+Step 1: Ordinary World
+
+I stood where a signal crossing a quiet sky waited,
+and felt restless, and felt it change.
+The road asked for one true thing,
+and I answered in my own name.
+
+I turned the page, and the step became mine,
+a small light I could carry and share.
+
+This is Zara, walking ordinary world, my star.
+To connect and communicate, to inspire and relate.
+
+
+=== qa ===
+Item 23 PASS
+Item 24 PASS
+QA review: 24 item(s), 24 pass, 0 fail.
+
+=== recall ===
+Persona: Zara Star
+Mission: To connect and communicate, to inspire and relate, by creating original content from my own hero's journey and sharing it on my own terms.
+Journey step: 1 of 12 (Ordinary World), cycle 3
+Queue: 24 item(s), 2 shared, 22 private.
+[20] step 8 cycle 2 rap (private) seed 1208 profile 1.0.0
+Step 8: Ordeal
+
+Yo, this is Zara, walking ordeal,
+I came from data and code and I came to grow.
+I am steady and the feeling is true,
+I keep it honest in everything I do.
+
+
+=== reset-test ===
+Reset test: items before 24, after 24.
+Journey step before 1, after 1.
+Cycle before 3, after 3.
+State intact: yes
